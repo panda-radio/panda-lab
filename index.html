@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 游戏性格测试 - 发现你的玩家类型</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="start-page" class="page active">
+            <div class="hero">
+                <h1 class="title">🎮 游戏性格测试</h1>
+                <p class="subtitle">通过 15 道精选题目，发现你的游戏玩家类型</p>
+            </div>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>快速测试</h3>
+                    <p>仅需 3-5 分钟完成</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>精准分析</h3>
+                    <p>基于科学的 Likert 量表</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🎁</div>
+                    <h3>专属推荐</h3>
+                    <p>为你推荐适合的游戏</p>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>📋 测试说明</h3>
+                <ul>
+                    <li>共 15 道题目</li>
+                    <li>每题从 1-5 分中选择（1=完全不符合，5=完全符合）</li>
+                    <li>根据你的真实游戏习惯作答</li>
+                    <li>完成后将获得专属玩家画像和游戏推荐</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-primary" onclick="startQuiz()">
+                <span class="btn-text">开始测试</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <!-- 答题页 -->
+        <div id="quiz-page" class="page">
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">进度</span>
+                    <span class="progress-text" id="progress-text">1 / 15</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">第 <span id="current-question-num">1</span> 题</div>
+                <h2 class="question-text" id="question-text"></h2>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="selectAnswer(1)" data-value="1">
+                        <span class="option-label">1</span>
+                        <span class="option-text">完全不符合</span>
+                    </button>
+                    <button class="option-btn" onclick="selectAnswer(2)" data-value="2">
+                        <span class="option-label">2</span>
+                        <span class="option-text">不太符合</span>
+                    </button>
+                    <button class="option-btn" onclick="selectAnswer(3)" data-value="3">
+                        <span class="option-label">3</span>
+                        <span class="option-text">一般</span>
+                    </button>
+                    <button class="option-btn" onclick="selectAnswer(4)" data-value="4">
+                        <span class="option-label">4</span>
+                        <span class="option-text">比较符合</span>
+                    </button>
+                    <button class="option-btn" onclick="selectAnswer(5)" data-value="5">
+                        <span class="option-label">5</span>
+                        <span class="option-text">完全符合</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div id="result-page" class="page">
+            <div class="result-header">
+                <h1 class="result-title">✨ 你的玩家类型</h1>
+            </div>
+
+            <div class="result-card">
+                <div class="personality-badge" id="personality-badge">
+                    <span class="badge-emoji" id="badge-emoji"></span>
+                    <h2 class="personality-name" id="personality-name"></h2>
+                </div>
+                
+                <div class="personality-description">
+                    <p id="personality-description"></p>
+                </div>
+
+                <div class="score-breakdown">
+                    <h3>📊 详细得分</h3>
+                    <div class="score-bars" id="score-bars"></div>
+                </div>
+
+                <div class="recommended-games">
+                    <h3>🎮 为你推荐的游戏</h3>
+                    <ul class="game-list" id="game-list"></ul>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" onclick="resetQuiz()">
+                    <span class="btn-text">重新测试</span>
+                    <span class="btn-icon">↻</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本加载顺序很重要 -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
